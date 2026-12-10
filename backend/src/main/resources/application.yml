@@ -1,0 +1,108 @@
+
+server:
+  port: 8080
+
+spring:
+  application:
+    name: shopkart-backend
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/shopkart_db}
+    username: ${DB_USERNAME:shopkart_user}
+    password: ${DB_PASSWORD:NewShopkart@123}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    url: ${DB_URL:jdbc:mysql://localhost:3306/shopkart_db}
+    user: ${DB_USERNAME:shopkart_user}
+    password: ${DB_PASSWORD:NewShopkart@123}
+    locations: classpath:db/migration
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+app:
+  frontend-url: ${FRONTEND_URL:http://localhost:5173}
+
+  jwt:
+    secret: "TxXLwywjPAh51DCA+nXOJ3gWYRAguV27DZbi2TXvL0Q="
+    expiration: 900000
+    refresh-expiration: 604800000
+
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+
+  mail:
+    from: ${MAIL_FROM:${MAIL_USERNAME:}}
+
+  security:
+    verification-expiry-minutes: 1440
+    reset-expiry-minutes: 15
+
+  cloudinary:
+    cloud-name: ${CLOUDINARY_CLOUD_NAME}
+    api-key: ${CLOUDINARY_API_KEY}
+    api-secret: ${CLOUDINARY_API_SECRET}
+
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID}
+    key-secret: ${RAZORPAY_KEY_SECRET}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET}
+    base-url: https://api.razorpay.com/v1
+
+  payment:
+    cod-enabled: true
+    cod-max-amount: 10000
+
+  order:
+    return-window-days: 7
+
+  invoice:
+    seller-name: ${SELLER_NAME:ShopKart}
+    seller-address: ${SELLER_ADDRESS:}
+    seller-gstin: ${SELLER_GSTIN:}
+    seller-state-code: ${SELLER_STATE_CODE:} 
